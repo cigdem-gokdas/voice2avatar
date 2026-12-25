@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# voices are personal: recordings and outputs never go into the repo
+/out/
+/voices/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+
+# model weights (downloaded on first run)
+*.gguf
+*.safetensors
+*.pth
+*.bin
+
+# secrets
+.env
+
+# editor / OS / AI tool files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/
+CLAUDE.md
+AGENTS.md
+PLAN.md

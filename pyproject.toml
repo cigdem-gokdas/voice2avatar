@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voice2avatar"
+version = "0.0.1"
+description = "Turkish-first voice AI: read text aloud, clone your own voice with consent, and talk to it."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Çiğdem Gökdaş" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["text-to-speech", "turkish", "voice-cloning", "voice-chat", "talking-avatar"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Environment :: Console",
+    "Natural Language :: Turkish",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+[project.urls]
+Homepage = "https://github.com/cigdem-gokdas/voice2avatar"
+Issues = "https://github.com/cigdem-gokdas/voice2avatar/issues"
+
+[project.scripts]
+voice2avatar = "voice2avatar.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.uv]
+python-preference = "only-managed"
+
+[tool.hatch.build.targets.wheel]
+packages = ["voice2avatar"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
