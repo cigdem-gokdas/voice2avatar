@@ -17,7 +17,7 @@ PLANNED = {
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="voice2avatar", description="Turkish-first voice AI.")
+    p = argparse.ArgumentParser(prog="voice2avatar", description="Multilingual voice AI.")
     p.add_argument("--version", action="version", version=f"voice2avatar {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
     for name, text in PLANNED.items():

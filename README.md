@@ -1,39 +1,47 @@
 # voice2avatar
 
-**Türkçe öncelikli sesli yapay zekâ: metni okur, izninle kendi sesini klonlar, o sesle sohbet eder.**
+**Multilingual voice AI: reads text aloud, clones your own voice with your consent, and chats in that voice.**
 
 [![CI](https://github.com/cigdem-gokdas/voice2avatar/actions/workflows/ci.yml/badge.svg)](https://github.com/cigdem-gokdas/voice2avatar/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-[English](README.en.md)
+[Türkçe](README.tr.md)
 
-> Durum: iskelet aşamasında. Şimdilik yalnızca `doctor` ve `voices` çalışıyor; ses üretimi henüz yok.
+> Status: skeleton. Only `doctor` and `voices` work for now; there is no speech yet.
 
-[photo2avatar](https://github.com/cigdem-gokdas/photo2avatar) fotoğraftan konuşabilen bir 3B avatar yapar.
-voice2avatar ona sesini verecek.
+[photo2avatar](https://github.com/cigdem-gokdas/photo2avatar) turns a photo into a 3D avatar that can talk.
+voice2avatar will give it your voice.
 
 ```bash
 git clone https://github.com/cigdem-gokdas/voice2avatar && cd voice2avatar
 uv sync
-uv run voice2avatar doctor     # ekran kartı, disk ve araçlar yeterli mi
+uv run voice2avatar doctor     # are the GPU, disk and tools good enough
 ```
 
-## Yol haritası
+## Roadmap
 
-- [x] İskelet: komut satırı, `doctor`, izin kaydı tutan ses deposu
-- [ ] `read`: hazır kadın ve erkek sesiyle metin okuma ([VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), Apache 2.0)
-- [ ] `clone`: izin onayıyla kendi sesini ekleme
-- [ ] `chat`: verilen konuda, seçilen sesle sohbet (Ollama ya da API)
-- [ ] `web`: tarayıcı arayüzü ve konuşan avatar
-- [ ] Colab ve Hugging Face Spaces
+- [x] Skeleton: command line, `doctor`, a voice store that records consent
+- [ ] `read`: read text with a ready-made female or male voice ([VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), Apache 2.0)
+- [ ] `clone`: add your own voice, with consent
+- [ ] `chat`: talk about a topic in the chosen voice (Ollama or an API)
+- [ ] `web`: browser interface with a talking avatar
+- [ ] Colab and Hugging Face Spaces
 
-## Ses ve izin
+## Languages
 
-- Ses sahibinin izni olmadan ses eklenemez; iznin metni ve tarihi sesle birlikte saklanır.
-- Kayıtlar yalnızca kendi bilgisayarında, `~/.local/share/voice2avatar` altında durur. `.gitignore` ses
-  dosyalarını repo dışında tutar.
-- Başkasının sesini taklit etmek için kullanma. Üretilen sesin yapay zekâ ürünü olduğunu belirt.
+- **Speech**: planned for all 30 languages of VoxCPM2: Arabic, Burmese, Chinese, Danish, Dutch, English, Finnish,
+  French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Malay, Norwegian, Polish,
+  Portuguese, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish and Vietnamese. Quality varies by language.
+- **Interface**: English and Turkish first. Translations, and reports from native speakers, are welcome.
 
-## Lisans
+## Voice and consent
 
-Kod [Apache 2.0](LICENSE). Dağıtırken [NOTICE](NOTICE) dosyasını koru; projende bu repoya link verirsen sevinirim. Model ağırlıkları repoda yok; kendi lisanslarıyla ilk kullanımda indirilecek.
+- No voice is added without its owner's consent; the text and date of the consent are stored with it.
+- Recordings stay on your computer, under `~/.local/share/voice2avatar`. `.gitignore` keeps audio files out
+  of the repo.
+- Do not use it to impersonate anyone. Label generated speech as AI-made.
+
+## License
+
+Code: [Apache 2.0](LICENSE). If you redistribute it, keep the [NOTICE](NOTICE) file; a link back is
+appreciated. Model weights are not in this repo; they will be downloaded on first use under their own licenses.
