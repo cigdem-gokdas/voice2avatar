@@ -36,4 +36,4 @@ uv run voice2avatar doctor     # ekran kartı, disk ve araçlar yeterli mi
 
 ## Lisans
 
-Kod [Apache 2.0](LICENSE). Model ağırlıkları repoda yok; kendi lisanslarıyla ilk kullanımda indirilecek.
+Kod [Apache 2.0](LICENSE). Dağıtırken [NOTICE](NOTICE) dosyasını koru; projende bu repoya link verirsen sevinirim. Model ağırlıkları repoda yok; kendi lisanslarıyla ilk kullanımda indirilecek.

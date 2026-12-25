@@ -33,5 +33,5 @@ uv run voice2avatar doctor     # are the GPU, disk and tools good enough
 
 ## License
 
-Code: [Apache 2.0](LICENSE). Model weights are not in this repo; they will be downloaded on first use under
+Code: [Apache 2.0](LICENSE). If you redistribute it, keep the [NOTICE](NOTICE) file; a link back is appreciated. Model weights are not in this repo; they will be downloaded on first use under
 their own licenses.
