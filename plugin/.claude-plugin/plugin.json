@@ -1,0 +1,17 @@
+{
+  "name": "voice2avatar",
+  "version": "0.1.0",
+  "description": "Read text aloud in many languages, with a ready voice or your own cloned with consent",
+  "author": {
+    "name": "Çiğdem Gökdaş",
+    "url": "https://github.com/cigdem-gokdas"
+  },
+  "homepage": "https://github.com/cigdem-gokdas/voice2avatar",
+  "repository": "https://github.com/cigdem-gokdas/voice2avatar",
+  "license": "Apache-2.0",
+  "keywords": [
+    "text-to-speech",
+    "voice-cloning",
+    "multilingual"
+  ]
+}

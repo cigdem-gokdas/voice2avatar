@@ -1,0 +1,15 @@
+{
+  "name": "voice2avatar",
+  "description": "voice2avatar: reads text aloud with a ready voice or your own",
+  "owner": {
+    "name": "Çiğdem Gökdaş",
+    "url": "https://github.com/cigdem-gokdas"
+  },
+  "plugins": [
+    {
+      "name": "voice2avatar",
+      "source": "./plugin",
+      "description": "Read text aloud in many languages, with a ready voice or your own"
+    }
+  ]
+}
