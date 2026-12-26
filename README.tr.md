@@ -10,6 +10,10 @@
 [photo2avatar](https://github.com/cigdem-gokdas/photo2avatar) fotoğraftan konuşabilen bir 3B avatar yapar.
 voice2avatar ona bir ses verir; istersen kendi sesini.
 
+![Web sayfası: avatar tren yolculuklarını anlatıyor](docs/web.jpg)
+
+*Web sayfası, sentetik bir avatarla.*
+
 ```bash
 git clone https://github.com/cigdem-gokdas/voice2avatar && cd voice2avatar
 uv sync --extra local --extra listen
@@ -25,11 +29,21 @@ Ses modeli 8 GB'lık bir NVIDIA ekran kartı ister ve ilk kullanımda 5 GB indir
 ## Sohbet
 
 Yanıtları seçtiğin dil modeli yazar. Ayar yapmazsan aynı bilgisayardaki [Ollama](https://ollama.com) ve `gemma3:4b`
-kullanılır; bu model 8 GB'lık kartı sesle paylaşacak kadar küçüktür. OpenAI'ın sohbet API'sini konuşan her servis de olur:
+kullanılır. OpenAI'ın sohbet API'sini konuşan her servis de olur:
 
 ```bash
 export VOICE2AVATAR_LLM_URL=https://api.example.com/v1 VOICE2AVATAR_LLM_MODEL=bir-model VOICE2AVATAR_LLM_KEY=...
 ```
+
+| RTX 4060'ta (8 GB) ölçüldü | |
+|---|---|
+| Cümlenin ilk sesi | 0,3 sn |
+| `chat` ve `web`'de bir saniyelik konuşma | 0,9-1,0 sn'de üretilir |
+| `read`'de bir saniyelik konuşma (daha çok adım) | 1,2 sn |
+| Sesin ekran kartı belleği | 5,6 GB |
+
+Ses, 8 GB'lık kartta yaklaşık 2 GB yer bırakır; yerel dil modeli bu yüzden kısmen işlemcide çalışır ve büyük model
+bekletir: 9B'lik modelle yanıtın başlaması 20 saniye sürdü. Böyle bir kartta küçük bir model ya da bir API seç.
 
 Söylediklerin kendi bilgisayarında yazıya çevrilir. API kullanırsan yazışma o servise gider, sesin gitmez.
 
@@ -42,8 +56,9 @@ Latin harfli öteki diller İngilizce kurallarını kullanır; kalanlarda ağız
 ## Yol haritası
 
 - [x] `read`, `clone`, `chat` ve `web`
-- [ ] 8 GB'lık kartta gerçek zamandan hızlı konuşma
-- [ ] Colab ve Hugging Face Spaces
+- [x] 8 GB'lık kartta yaklaşık gerçek zamanlı konuşma
+- [ ] [Colab defteri](notebooks/colab.ipynb): yazıldı, henüz denenmedi
+- [ ] Hugging Face Spaces
 
 ## Diller
 

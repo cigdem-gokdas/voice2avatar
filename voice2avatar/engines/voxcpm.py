@@ -12,10 +12,12 @@ from . import EngineError, Reference
 
 MODEL = "openbmb/VoxCPM2"
 PAUSE_SECONDS = 0.18
+CAREFUL, QUICK = 10, 6        # steps per piece of sound: for a file, and for a conversation in real time
 
 
 class VoxCPMEngine:
-    def __init__(self, model: str = MODEL) -> None:
+    def __init__(self, steps: int = CAREFUL, model: str = MODEL) -> None:
+        self.steps = steps
         try:
             # the library prints progress to both streams; the command line keeps stdout for results
             with contextlib.redirect_stdout(sys.stderr):
@@ -46,5 +48,5 @@ class VoxCPMEngine:
         for i, piece in enumerate(split(text)):
             if i:
                 yield silence
-            for chunk in self._model.generate_streaming(text=piece, **clone):
+            for chunk in self._model.generate_streaming(text=piece, inference_timesteps=self.steps, **clone):
                 yield (np.clip(chunk, -1, 1) * 32767).astype("<i2").tobytes()

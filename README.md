@@ -10,6 +10,10 @@
 [photo2avatar](https://github.com/cigdem-gokdas/photo2avatar) turns a photo into a 3D avatar that can talk.
 voice2avatar gives it a voice, and yours if you like.
 
+![The web page: an avatar talking about train journeys](docs/web.jpg)
+
+*The web page with a synthetic avatar.*
+
 ```bash
 git clone https://github.com/cigdem-gokdas/voice2avatar && cd voice2avatar
 uv sync --extra local --extra listen
@@ -25,12 +29,21 @@ The speech model needs an NVIDIA GPU with 8 GB and downloads 5 GB of weights on 
 ## Chat
 
 The answers come from a language model of your choice. Without settings that is [Ollama](https://ollama.com) on the same
-computer with `gemma3:4b`, a model small enough to share an 8 GB card with the voice. Any service with OpenAI's chat
-API works as well:
+computer with `gemma3:4b`. Any service with OpenAI's chat API works as well:
 
 ```bash
 export VOICE2AVATAR_LLM_URL=https://api.example.com/v1 VOICE2AVATAR_LLM_MODEL=some-model VOICE2AVATAR_LLM_KEY=...
 ```
+
+| Measured on an RTX 4060 (8 GB) | |
+|---|---|
+| First sound of a sentence | 0.3 s |
+| One second of speech in `chat` and `web` | 0.9 to 1.0 s to make |
+| One second of speech in `read`, with more steps | 1.2 s |
+| GPU memory of the voice | 5.6 GB |
+
+The voice leaves about 2 GB of an 8 GB card, so a local language model runs partly on the processor, and a big one
+makes you wait: with a 9B model an answer took 20 seconds to begin. Choose a small model there, or an API.
 
 What you say is recognised on your computer. With an API, the written conversation goes to that service; your voice
 never does.
@@ -44,8 +57,9 @@ Other languages in Latin script use the English rules; for the rest the mouth on
 ## Roadmap
 
 - [x] `read`, `clone`, `chat` and `web`
-- [ ] Faster than real time on an 8 GB card
-- [ ] Colab and Hugging Face Spaces
+- [x] Speech in about real time on an 8 GB card
+- [ ] [Colab notebook](notebooks/colab.ipynb): written, not tried yet
+- [ ] Hugging Face Spaces
 
 ## Languages
 

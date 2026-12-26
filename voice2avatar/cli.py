@@ -48,10 +48,10 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
-def load_engine() -> SpeechEngine:
-    from .engines.voxcpm import VoxCPMEngine
+def load_engine(quick: bool = False) -> SpeechEngine:
+    from .engines.voxcpm import CAREFUL, QUICK, VoxCPMEngine
 
-    return VoxCPMEngine()
+    return VoxCPMEngine(QUICK if quick else CAREFUL)
 
 
 def read_command(args: argparse.Namespace) -> int:
@@ -111,7 +111,7 @@ def chat_command(args: argparse.Namespace) -> int:
     from .chat import Chat
 
     voice = None if args.silent else VoiceStore().reference(args.voice)
-    engine = None if args.silent else load_engine()
+    engine = None if args.silent else load_engine(quick=True)
     talk = Chat(topic=args.topic)
     print("Write something; an empty line ends the conversation.")
     with tempfile.TemporaryDirectory() as folder:
@@ -128,7 +128,7 @@ def chat_command(args: argparse.Namespace) -> int:
 def web_command(args: argparse.Namespace) -> int:
     from .server import App, serve
 
-    serve(App(load_engine), args.port, args.avatar, tuple(args.allow_host))
+    serve(App(lambda: load_engine(quick=True)), args.port, args.avatar, tuple(args.allow_host))
     return 0
 
 
