@@ -1,6 +1,8 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/tr/hero-mobile.svg">
-  <img src="art/tr/hero.svg" width="860" alt="voice2avatar. Metni sesli okur, izninle kendi sesini kopyalar ve o sesle sohbet eder. 30 dil, kendi bilgisayarında. Noktalardan oluşan bir mikrofon ses dalgaları yayıyor.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/tr/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/tr/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/tr/hero-dark.svg">
+    <img src="art/tr/hero-light.svg" width="860" alt="voice2avatar. Metni sesli okur, izninle kendi sesini kopyalar ve o sesle sohbet eder. 30 dil, kendi bilgisayarında. Noktalardan oluşan bir mikrofon ses dalgaları yayıyor.">
 </picture>
 
 # voice2avatar
@@ -9,12 +11,11 @@
 
 [photo2avatar](https://github.com/cigdem-gokdas/photo2avatar) bir fotoğrafı konuşabilen bir 3B avatara çevirir. voice2avatar ona bir ses verir, istersen seninkini. Avatar olmadan da çalışır.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="art/tr/web-mobile.svg">
-  <img src="art/tr/web.svg" width="860" alt="Web sayfası (İngilizce arayüz): solda sentetik bir avatar, sağda tren yolculuğu üzerine bir sohbet">
-</picture>
+<img src="docs/web.jpg" width="860" alt="Web sayfası (İngilizce arayüz): solda sentetik bir avatar, sağda tren yolculuğu üzerine bir sohbet">
 
-<img src="art/tr/read.svg" width="424" alt="Oku sekmesi: ses seçimi, bir cümle ve Sesli oku düğmesi"> <img src="art/tr/clone.svg" width="424" alt="Kendi sesim sekmesi: okunacak metin, kayıt ve dosya düğmeleri, zorunlu izin kutusu">
+<img src="docs/read-tr.jpg" width="424" alt="Oku sekmesi: ses seçimi, bir cümle ve Sesli oku düğmesi"> <img src="docs/clone-tr.jpg" width="424" alt="Kendi sesim sekmesi: okunacak metin, kayıt ve dosya düğmeleri, zorunlu izin kutusu">
+
+*Metin okutma ve kendi sesini izinle ekleme.*
 
 *Avatar sentetiktir. İki hazır ses kimseye ait değil: yazılı bir tariften tasarlandılar.*
 
@@ -59,8 +60,10 @@ Konuşman kendi bilgisayarında yazıya çevrilir. API kullanırsan yazılı soh
 ## Nasıl çalışır?
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/tr/flow-mobile.svg">
-  <img src="art/tr/flow.svg" width="860" alt="Bir sohbetin akışı: sesin faster-whisper ile yazıya çevrilir, Ollama&#x27;daki ya da bir API&#x27;deki dil modeli cevap verir, VoxCPM2 cevabı hazır bir sesle ya da senin sesinle söyler, avatar dudaklarını oynatır">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/tr/flow-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/tr/flow-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/tr/flow-dark.svg">
+    <img src="art/tr/flow-light.svg" width="860" alt="Bir sohbetin akışı: sesin faster-whisper ile yazıya çevrilir, Ollama&#x27;daki ya da bir API&#x27;deki dil modeli cevap verir, VoxCPM2 cevabı hazır bir sesle ya da senin sesinle söyler, avatar dudaklarını oynatır">
 </picture>
 
 | RTX 4060'ta (8 GB) ölçüldü | |

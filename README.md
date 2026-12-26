@@ -1,6 +1,8 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
-  <img src="art/hero.svg" width="860" alt="voice2avatar. Reads text aloud, clones your own voice with your consent, and chats in it. 30 languages, on your own computer. A microphone made of dots sends out sound waves.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
+    <img src="art/hero-light.svg" width="860" alt="voice2avatar. Reads text aloud, clones your own voice with your consent, and chats in it. 30 languages, on your own computer. A microphone made of dots sends out sound waves.">
 </picture>
 
 # voice2avatar
@@ -9,12 +11,11 @@
 
 [photo2avatar](https://github.com/cigdem-gokdas/photo2avatar) turns a photo into a 3D avatar that can talk. voice2avatar gives it a voice, and yours if you like. It works without an avatar too.
 
-<picture>
-  <source media="(max-width: 600px)" srcset="art/web-mobile.svg">
-  <img src="art/web.svg" width="860" alt="The web page: a synthetic avatar on the left, a chat about train journeys on the right">
-</picture>
+<img src="docs/web.jpg" width="860" alt="The web page: a synthetic avatar on the left, a chat about train journeys on the right">
 
-<img src="art/read.svg" width="424" alt="The Read tab with a voice menu, a sentence and the Read aloud button"> <img src="art/clone.svg" width="424" alt="The My voice tab: a text to read, record and file buttons, and a required consent box">
+<img src="docs/read-en.jpg" width="424" alt="The Read tab with a voice menu, a sentence and the Read aloud button"> <img src="docs/clone-en.jpg" width="424" alt="The My voice tab: a text to read, record and file buttons, and a required consent box">
+
+*Reading a text aloud, and adding your own voice with consent.*
 
 *The avatar is synthetic. The two ready-made voices belong to nobody: they were designed from a written description.*
 
@@ -59,8 +60,10 @@ Speech is recognised on your computer. With an API, the written conversation goe
 ## How it works
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/flow-mobile.svg">
-  <img src="art/flow.svg" width="860" alt="How a conversation runs: your voice is recognised with faster-whisper, a language model in Ollama or behind an API answers, VoxCPM2 speaks the answer in a ready voice or yours, and an avatar moves its lips">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/flow-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/flow-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/flow-dark.svg">
+    <img src="art/flow-light.svg" width="860" alt="How a conversation runs: your voice is recognised with faster-whisper, a language model in Ollama or behind an API answers, VoxCPM2 speaks the answer in a ready voice or yours, and an avatar moves its lips">
 </picture>
 
 | Measured on an RTX 4060 (8 GB) | |
