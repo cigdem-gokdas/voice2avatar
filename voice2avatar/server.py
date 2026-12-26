@@ -177,10 +177,11 @@ def handler(app: App, avatar: Path | None = None, hosts: tuple[str, ...] = ()) -
     return Handler
 
 
-def serve(app: App, port: int, avatar: Path | None = None, hosts: tuple[str, ...] = ()) -> None:
+def serve(app: App, port: int, avatar: Path | None = None, hosts: tuple[str, ...] = (),
+          listen: str = "127.0.0.1") -> None:
     if avatar and not avatar.is_file():
         raise VoiceError(f"avatar not found: {avatar}")
-    with ThreadingHTTPServer(("127.0.0.1", port), handler(app, avatar, hosts)) as server:
+    with ThreadingHTTPServer((listen, port), handler(app, avatar, hosts)) as server:
         print(f"voice2avatar: http://localhost:{server.server_port}  (Ctrl+C stops it)", flush=True)
         try:
             server.serve_forever()

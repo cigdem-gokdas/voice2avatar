@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "voice2avatar"
-version = "0.0.1"
+version = "0.1.0"
 description = "Multilingual voice AI: read text aloud, clone your own voice with consent, and talk to it."
 readme = "README.md"
 license = "Apache-2.0"
@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 dependencies = []
 keywords = ["text-to-speech", "multilingual", "voice-cloning", "voice-chat", "talking-avatar"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Natural Language :: English",
     "Natural Language :: Turkish",

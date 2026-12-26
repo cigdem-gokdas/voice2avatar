@@ -40,6 +40,8 @@ def build_parser() -> argparse.ArgumentParser:
     chat.add_argument("--silent", action="store_true", help="written answers only, no speech model needed")
     web = sub.add_parser("web", help="open the web page: read, clone and chat with the microphone")
     web.add_argument("--port", type=int, default=7861)
+    web.add_argument("--listen", default="127.0.0.1", metavar="ADDRESS",
+                     help="0.0.0.0 inside a container; the page has no password, so keep it on this computer otherwise")
     web.add_argument("--avatar", type=Path, help="an avatar.glb from photo2avatar that speaks the words")
     web.add_argument("--allow-host", action="append", default=[], metavar="NAME",
                      help="also answer under this host name, for a proxy such as Colab's")
@@ -128,7 +130,7 @@ def chat_command(args: argparse.Namespace) -> int:
 def web_command(args: argparse.Namespace) -> int:
     from .server import App, serve
 
-    serve(App(lambda: load_engine(quick=True)), args.port, args.avatar, tuple(args.allow_host))
+    serve(App(lambda: load_engine(quick=True)), args.port, args.avatar, tuple(args.allow_host), args.listen)
     return 0
 
 
