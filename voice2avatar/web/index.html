@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>voice2avatar</title>
+<link rel="stylesheet" href="style.css">
+<!-- only used with an avatar: three.js (MIT) and photo2avatar's player (Apache-2.0), from jsDelivr -->
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.186/build/three.module.js/+esm",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>voice2avatar</h1>
+  <nav>
+    <button data-tab="chat" data-t="chat" class="on"></button>
+    <button data-tab="read" data-t="read"></button>
+    <button data-tab="clone" data-t="clone"></button>
+  </nav>
+  <select id="ui" aria-label="Language / Dil"><option value="en">English</option><option value="tr">Türkçe</option></select>
+</header>
+<main>
+  <div id="stage" hidden></div>
+  <section class="card">
+    <label class="voice"><span data-t="voice"></span> <select id="voice"></select></label>
+
+    <div id="chat">
+      <label><span data-t="topic"></span><input id="topic" maxlength="300"></label>
+      <ol id="log" aria-live="polite"></ol>
+      <form id="say">
+        <button type="button" id="mic" data-t="hold"></button>
+        <input id="said" autocomplete="off">
+        <button data-t="send"></button>
+      </form>
+    </div>
+
+    <form id="read" hidden>
+      <textarea id="text" rows="7"></textarea>
+      <div class="row"><button data-t="speak"></button><a id="save" hidden download="speech.wav" data-t="save"></a></div>
+    </form>
+
+    <form id="clone" hidden>
+      <p data-t="how"></p>
+      <blockquote data-t="sample"></blockquote>
+      <label><span data-t="name"></span><input id="name" required pattern="[a-z0-9][a-z0-9\-]{0,39}" placeholder="my-voice"></label>
+      <div class="row">
+        <button type="button" id="record" data-t="record"></button>
+        <label class="file"><span data-t="file"></span><input type="file" id="file" accept="audio/*"></label>
+        <audio id="heard" controls hidden></audio>
+      </div>
+      <label class="check"><input type="checkbox" id="consent" required><span id="consent-text"></span></label>
+      <button data-t="add"></button>
+    </form>
+
+    <div class="row"><p id="status" role="status"></p><button type="button" id="stop" hidden data-t="stop"></button></div>
+  </section>
+</main>
+<footer data-t="foot"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

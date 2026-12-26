@@ -16,6 +16,8 @@ dist/
 *.m4a
 *.ogg
 *.flac
+# except the two ready-made voices, which belong to nobody
+!/voice2avatar/ready/*.wav
 
 # model weights (downloaded on first run)
 *.gguf

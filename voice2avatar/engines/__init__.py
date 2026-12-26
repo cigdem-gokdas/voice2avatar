@@ -8,6 +8,10 @@ from pathlib import Path
 from typing import Protocol
 
 
+class EngineError(RuntimeError):
+    """The engine cannot run on this machine as it is set up now."""
+
+
 @dataclass(frozen=True)
 class Reference:
     """The voice to speak with: a clean recording and, for closer cloning, its exact transcript."""
@@ -19,6 +23,6 @@ class Reference:
 class SpeechEngine(Protocol):
     sample_rate: int
 
-    def stream(self, text: str, voice: Reference) -> Iterator[bytes]:
+    def stream(self, text: str, voice: Reference, seed: int | None = None) -> Iterator[bytes]:
         """Speak `text` as chunks of mono 16-bit little-endian PCM."""
         ...

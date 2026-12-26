@@ -22,6 +22,16 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 
+[project.optional-dependencies]
+# speech on this machine's GPU; the weights (5 GB) are downloaded on first use
+local = [
+    "voxcpm==2.0.3",
+    "torch==2.9.1",
+    "torchaudio==2.9.1",
+]
+# listening, for `clone` (transcript) and `chat`
+listen = ["faster-whisper>=1.1"]
+
 [project.urls]
 Homepage = "https://github.com/cigdem-gokdas/voice2avatar"
 Issues = "https://github.com/cigdem-gokdas/voice2avatar/issues"
@@ -34,6 +44,15 @@ dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.uv]
 python-preference = "only-managed"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux'" }]
+torchaudio = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["voice2avatar"]

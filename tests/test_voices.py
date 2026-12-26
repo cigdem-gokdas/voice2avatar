@@ -49,3 +49,18 @@ def test_missing(store, tmp_path):
         store.remove("yok")
     with pytest.raises(VoiceError, match="not found"):
         store.add("ses", tmp_path / "yok.wav", consent=True)
+
+
+def test_a_failed_add_leaves_nothing(tmp_path, monkeypatch):
+    from voice2avatar import voices
+
+    (tmp_path / "a.wav").write_bytes(b"x")
+    store = voices.VoiceStore(tmp_path / "v")
+
+    def full(*args, **kwargs):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(voices.json, "dumps", full)
+    with pytest.raises(OSError):
+        store.add("me", tmp_path / "a.wav", consent=True)
+    assert list((tmp_path / "v").iterdir()) == []
