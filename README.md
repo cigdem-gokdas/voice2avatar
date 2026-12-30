@@ -100,6 +100,8 @@ That leaves about 2 GB of an 8 GB card. Choose a small language model or an API:
 - Lips follow English and Turkish spelling. Other Latin scripts use the English rules; for the rest the mouth only opens and closes.
 - The [Colab notebook](notebooks/colab.ipynb) is written but not tried yet.
 
+**Want to help?** [CONTRIBUTING.md](CONTRIBUTING.md) lists what nobody has tried yet, and what is missing.
+
 ## License
 
 [Apache 2.0](LICENSE). If you redistribute it, keep the [NOTICE](NOTICE) file. Model weights are downloaded on first use under their own licenses.
